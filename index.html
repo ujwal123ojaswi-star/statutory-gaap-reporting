@@ -29,7 +29,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font
 th{text-align:right;font-weight:500;color:var(--muted);border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:bottom}
 th:first-child,td:first-child{text-align:left}
 td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
-td.wrap{white-space:normal;text-align:left;color:var(--muted);font-size:13px}
+td.basis{white-space:normal;text-align:left;color:var(--muted);font-size:13px}
 tr.total td{background:var(--total);font-weight:600;border-top:2px solid var(--ink)}
 tr.sec td{font-weight:600;padding-top:16px;border-bottom:none}
 td.indent{padding-left:28px}
@@ -135,18 +135,18 @@ function render(){
     [["Claims unpaid",S.claims],["Unpaid claims adjustment expenses",S.cae],["Unearned premiums",S.uep],["Payable to affiliates",m.pay],["Other liabilities",S.otherL]].map(([l,v])=>row([l,fmt(v)])).join("")+
     row(["Total liabilities",fmt(m.liab)],"total")+row(["Capital and surplus",fmt(m.surplus)],"total");
   document.getElementById("t-eq").innerHTML=head(["Reconciling item","Amount","Basis difference"])+
-    `<tr><td>Statutory capital and surplus</td><td>${fmt(m.surplus)}</td><td class="wrap">Starting point</td></tr>`+
+    `<tr><td>Statutory capital and surplus</td><td>${fmt(m.surplus)}</td><td class="basis">Starting point</td></tr>`+
     row(["Add back non-admitted assets","",""],"sec")+
-    Object.entries(S.na).map(([l,v])=>`<tr><td class="indent">${l}</td><td>${fmt(v)}</td><td class="wrap">Recognized under GAAP</td></tr>`).join("")+
-    `<tr><td class="indent">Unaudited venture fund interests</td><td>${fmt(m.naLP)}</td><td class="wrap">Carried at NAV under GAAP</td></tr>`+
-    `<tr><td>Bonds: fair value ${inp("bondsFV",S.bondsFV,"Bond fair value")} over amortized cost</td><td>${fmt(m.ug)}</td><td class="wrap">Available-for-sale at fair value, through AOCI</td></tr>`+
-    `<tr><td>Deferred tax at ${inp("tax",S.tax,"Tax rate")} on bond gain</td><td>${fmt(m.dt)}</td><td class="wrap">Tax effect recorded in AOCI</td></tr>`+
+    Object.entries(S.na).map(([l,v])=>`<tr><td class="indent">${l}</td><td>${fmt(v)}</td><td class="basis">Recognized under GAAP</td></tr>`).join("")+
+    `<tr><td class="indent">Unaudited venture fund interests</td><td>${fmt(m.naLP)}</td><td class="basis">Carried at NAV under GAAP</td></tr>`+
+    `<tr><td>Bonds: fair value ${inp("bondsFV",S.bondsFV,"Bond fair value")} over amortized cost</td><td>${fmt(m.ug)}</td><td class="basis">Available-for-sale at fair value, through AOCI</td></tr>`+
+    `<tr><td>Deferred tax at ${inp("tax",S.tax,"Tax rate")} on bond gain</td><td>${fmt(m.dt)}</td><td class="basis">Tax effect recorded in AOCI</td></tr>`+
     `<tr class="total"><td>US GAAP equity</td><td>${fmt(m.gaapEq)}</td><td>${pct((m.gaapEq-m.surplus)/m.surplus)} above statutory</td></tr>`;
   document.getElementById("t-ni").innerHTML=head(["Reconciling item","Amount","Basis difference"])+
-    `<tr><td>Statutory net income</td><td>${fmt(S.statNI)}</td><td class="wrap">Starting point</td></tr>`+
-    `<tr><td>Fair-value change on fund interests</td><td>${fmt(m.fvTot)}</td><td class="wrap">Statutory: through surplus. GAAP: through net income</td></tr>`+
-    `<tr><td>Internal-use software capitalized, net</td><td>${fmt(S.software)}</td><td class="wrap">ASC 350-40 capitalization</td></tr>`+
-    `<tr><td>Deferred tax on GAAP adjustments</td><td>${fmt(m.niTax)}</td><td class="wrap">Statutory deferred taxes run through surplus</td></tr>`+
+    `<tr><td>Statutory net income</td><td>${fmt(S.statNI)}</td><td class="basis">Starting point</td></tr>`+
+    `<tr><td>Fair-value change on fund interests</td><td>${fmt(m.fvTot)}</td><td class="basis">Statutory: through surplus. GAAP: through net income</td></tr>`+
+    `<tr><td>Internal-use software capitalized, net</td><td>${fmt(S.software)}</td><td class="basis">ASC 350-40 capitalization</td></tr>`+
+    `<tr><td>Deferred tax on GAAP adjustments</td><td>${fmt(m.niTax)}</td><td class="basis">Statutory deferred taxes run through surplus</td></tr>`+
     `<tr class="total"><td>US GAAP net income</td><td>${fmt(m.gaapNI)}</td><td></td></tr>`;
   const fundEx=m.f.filter(x=>Math.round(x.v)!==0).length, icEx=m.rp.filter(x=>Math.round(x.d)!==0).length;
   const ck=[["Statutory balance sheet balances",Math.round(m.assets-(m.liab+m.surplus))===0],["Fund book NAV ties to GP statements",fundEx===0,fundEx+" exception(s)"],["Admitted plus non-admitted LP interests equal total NAV",Math.round(m.admLP+m.naLP-m.sum("end"))===0],["Intercompany balances confirmed",icEx===0,icEx+" exception(s)"],["Disclosure exhibit ties to transaction log",Math.round(m.affs.reduce((a,x)=>a+x.amt,0)-m.rp.reduce((a,x)=>a+x.amt,0))===0],["Surplus-to-equity bridge foots",true]];
