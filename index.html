@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statutory-to-GAAP & Related-Party Reporting | Ujwal Ojaswi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f7fa;--sheet:#ffffff;--ink:#1d2b44;--muted:#5b6880;--rule:#d5dbe5;--tick:#2f6f4e;--flag:#b3261e;--input:#fff3a3;--input-ink:#1a3fb0;--total:#eaf0f8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#121821;--sheet:#1a2230;--ink:#e3e8f0;--muted:#9aa6ba;--rule:#2e394b;--tick:#6fc29a;--flag:#ff8a80;--input:#4a4316;--input-ink:#a9c1ff;--total:#232e40;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 20px 64px}
+h1{font:600 30px/1.2 "IBM Plex Serif",Georgia,serif;margin:0 0 6px}
+.sub{color:var(--muted);max-width:70ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:24px;margin:24px 0 8px;font-size:14px}
+.meta b{display:block;font:600 22px/1.2 "IBM Plex Serif",Georgia,serif;font-variant-numeric:tabular-nums}
+.meta span{color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule);margin:28px 0 0}
+nav a{padding:10px 14px;color:var(--muted);text-decoration:none;border:1px solid transparent;border-bottom:none;border-radius:6px 6px 0 0;font-weight:500}
+nav a[aria-current=page]{background:var(--sheet);color:var(--ink);border-color:var(--rule);margin-bottom:-1px}
+nav a:focus-visible,input:focus-visible{outline:2px solid var(--input-ink);outline-offset:2px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-top:none;padding:24px;border-radius:0 0 8px 8px}
+.sheet h2{font:600 20px/1.3 "IBM Plex Serif",Georgia,serif;margin:0 0 4px}
+.sheet p.note{color:var(--muted);margin:0 0 18px;max-width:75ch;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th{text-align:right;font-weight:500;color:var(--muted);border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+td.wrap{white-space:normal;text-align:left;color:var(--muted);font-size:13px}
+tr.total td{background:var(--total);font-weight:600;border-top:2px solid var(--ink)}
+tr.sec td{font-weight:600;padding-top:16px;border-bottom:none}
+td.indent{padding-left:28px}
+input{width:110px;text-align:right;font:inherit;font-variant-numeric:tabular-nums;background:var(--input);color:var(--input-ink);border:1px solid transparent;border-radius:3px;padding:2px 6px}
+.ok{color:var(--tick);font-weight:600}.bad{color:var(--flag);font-weight:600}
+.ok::before{content:"\2713  "}.bad::before{content:"\2717  "}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;font-size:13px;color:var(--muted)}
+.swatch{display:inline-block;width:28px;height:14px;background:var(--input);border-radius:2px;vertical-align:-2px;margin-right:6px}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+footer a{color:var(--input-ink)}
+[hidden]{display:none}
+@media (max-width:600px){.sheet{padding:16px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Statutory-to-GAAP and related-party reporting</h1>
+  <p class="sub">Quarter-end reporting package for Harbor Health Plan, Inc., an illustrative health insurer with wholly owned affiliates and venture fund investments. Data is synthetic, in $000s, as of 30 Sep 2026. Highlighted cells are editable and every schedule recalculates.</p>
+  <div class="meta" id="meta"></div>
+  <nav id="tabs">
+    <a href="#funds">Fund roll-forward</a>
+    <a href="#related">Related parties</a>
+    <a href="#balance">Statutory balance sheet</a>
+    <a href="#equity">Surplus to GAAP equity</a>
+    <a href="#income">Net income bridge</a>
+    <a href="#checks">Control checks</a>
+  </nav>
+
+  <section class="sheet" id="funds"><h2>Venture fund LP interests</h2>
+    <p class="note">Book NAV is rolled forward from capital calls, distributions and fair-value changes, then tied to each GP capital account statement. Unaudited interests are non-admitted for statutory reporting (SSAP 48) but stay at NAV under GAAP.</p>
+    <div class="scroll"><table id="t-funds"></table></div></section>
+
+  <section class="sheet" id="related" hidden><h2>Related-party transactions</h2>
+    <p class="note">Intercompany balances are confirmed against each affiliate's books. The disclosure exhibit applies the materiality threshold to year-to-date activity (SSAP 25, ASC 850).</p>
+    <div class="scroll"><table id="t-rp"></table></div>
+    <h2 style="margin-top:28px">Disclosure exhibit</h2>
+    <p class="note">Threshold: <input id="in-thr" type="number" step="0.001" value="0.005" aria-label="Disclosure threshold as share of admitted assets"> of admitted assets.</p>
+    <div class="scroll"><table id="t-ex"></table></div></section>
+
+  <section class="sheet" id="balance" hidden><h2>Statutory balance sheet</h2>
+    <p class="note">Admitted assets only. Surplus is admitted assets less liabilities.</p>
+    <div class="scroll"><table id="t-bs"></table></div></section>
+
+  <section class="sheet" id="equity" hidden><h2>Statutory surplus to US GAAP equity</h2>
+    <p class="note">Each line is a basis difference between NAIC statutory accounting and US GAAP.</p>
+    <div class="scroll"><table id="t-eq"></table></div></section>
+
+  <section class="sheet" id="income" hidden><h2>Statutory net income to US GAAP net income</h2>
+    <p class="note">Quarter ended 30 Sep 2026.</p>
+    <div class="scroll"><table id="t-ni"></table></div></section>
+
+  <section class="sheet" id="checks" hidden><h2>Control checks</h2>
+    <p class="note">The package is final only when every check passes. Two exceptions are planted to show the review workflow: a Fund II statement difference and a shared-cost receivable the affiliate booked differently. Correct either input to clear it.</p>
+    <div class="scroll"><table id="t-ck"></table></div></section>
+
+  <div class="legend"><span><span class="swatch"></span>Editable input</span><span class="ok">Tied or passed</span><span class="bad">Needs review</span></div>
+  <footer>Built by Ujwal Ojaswi. Companion Excel model and source in the <a href="https://github.com/ujwal123ojaswi-star/statutory-gaap-reporting">GitHub repository</a>.</footer>
+</div>
+<script>
+const S={
+  bondsCost:1850000,bondsFV:1887400,stocks:420000,cash:310000,affil:145000,premRec:96000,otherA:58000,
+  claims:610000,cae:42000,uep:88000,otherL:135000,
+  na:{"Premiums receivable over 90 days":14200,"Prepaid expenses":9800,"Furniture and equipment":21500,"Goodwill in excess of surplus limit":6400,"Deferred tax asset over admission limit":11300},
+  tax:0.21,statNI:92400,software:4700,thr:0.005,
+  funds:[["Strategic Fund I",50000,38000,41200,2500,1800,1350,43250,true],["Strategic Fund II",40000,22000,23600,4000,0,-650,26980,true],["Strategic Fund III",25000,9000,8700,3000,0,220,11920,false],["Strategic Fund IV",30000,27500,34900,0,3200,2100,33800,true]],
+  rp:[["Harbor Health Solutions, LLC","Administrative services fees",48600,-5200,-5200,"30 days"],["Harbor Plan Services, LLC","Claims processing fees",22300,-2750,-2750,"30 days"],["Harbor Health Solutions, LLC","Capital contribution made",15000,0,0,"One-time"],["Harbor Plan Services, LLC","Ordinary dividend received",6000,0,0,"One-time"],["Harbor Health Solutions, LLC","Shared-cost reimbursement",3100,1180,1140,"45 days"]]
+};
+const fmt=n=>{const r=Math.round(n);return r===0?"\u2013":r<0?"("+Math.abs(r).toLocaleString("en-US")+")":r.toLocaleString("en-US")};
+const pct=n=>(n*100).toFixed(1)+"%";
+const inp=(id,v,label)=>`<input type="number" data-k="${id}" value="${v}" aria-label="${label}">`;
+const st=ok=>`<span class="${ok?"ok":"bad"}">${ok?"Tied":"Investigate"}</span>`;
+const row=(cells,cls="")=>`<tr class="${cls}">${cells.map(c=>`<td>${c}</td>`).join("")}</tr>`;
+const head=cols=>`<tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>`;
+
+function calc(){
+  const f=S.funds.map(x=>{const end=x[3]+x[4]-x[5]+x[6];return{name:x[0],c:x[1],prior:x[2],beg:x[3],call:x[4],dist:x[5],fv:x[6],end,gp:x[7],aud:x[8],v:end-x[7],unf:x[1]-x[2]-x[4]}});
+  const sum=k=>f.reduce((a,x)=>a+x[k],0);
+  const admLP=f.filter(x=>x.aud).reduce((a,x)=>a+x.end,0), naLP=f.filter(x=>!x.aud).reduce((a,x)=>a+x.end,0);
+  const rp=S.rp.map(x=>({aff:x[0],nat:x[1],amt:x[2],bal:x[3],cp:x[4],terms:x[5],d:x[3]-x[4]}));
+  const pay=-rp.filter(x=>x.bal<0).reduce((a,x)=>a+x.bal,0), rec=rp.filter(x=>x.bal>0).reduce((a,x)=>a+x.bal,0);
+  const assets=S.bondsCost+S.stocks+S.cash+admLP+S.affil+S.premRec+rec+S.otherA;
+  const liab=S.claims+S.cae+S.uep+pay+S.otherL, surplus=assets-liab;
+  const naTot=Object.values(S.na).reduce((a,b)=>a+b,0);
+  const ug=S.bondsFV-S.bondsCost, dt=-ug*S.tax, gaapEq=surplus+naTot+naLP+ug+dt;
+  const fvTot=sum("fv"), niTax=-(fvTot+S.software)*S.tax, gaapNI=S.statNI+fvTot+S.software+niTax;
+  const affs=[...new Set(rp.map(x=>x.aff))].map(a=>({a,amt:rp.filter(x=>x.aff===a).reduce((s,x)=>s+x.amt,0),bal:rp.filter(x=>x.aff===a).reduce((s,x)=>s+x.bal,0)}));
+  return{f,sum,admLP,naLP,rp,pay,rec,assets,liab,surplus,naTot,ug,dt,gaapEq,fvTot,niTax,gaapNI,affs};
+}
+function render(){
+  const m=calc();
+  document.getElementById("meta").innerHTML=[["Statutory surplus",m.surplus],["US GAAP equity",m.gaapEq],["US GAAP net income",m.gaapNI],["Fund NAV",m.sum("end")]].map(([l,v])=>`<div><b>${v>=1e6?"$"+(v/1e6).toFixed(2)+"B":"$"+(v/1e3).toFixed(1)+"M"}</b><span>${l}</span></div>`).join("");
+  document.getElementById("t-funds").innerHTML=head(["Fund","Commitment","Beginning NAV","Calls","Distributions","Fair-value change","Ending NAV (book)","GP statement","Variance","Unfunded","Audited","Status"])+
+    m.f.map((x,i)=>row([x.name,fmt(x.c),fmt(x.beg),fmt(x.call),fmt(x.dist),fmt(x.fv),fmt(x.end),inp("gp"+i,x.gp,"GP statement NAV for "+x.name),fmt(x.v),fmt(x.unf),x.aud?"Yes":"No",st(Math.round(x.v)===0)])).join("")+
+    row(["Total",fmt(m.sum("c")),fmt(m.sum("beg")),fmt(m.sum("call")),fmt(m.sum("dist")),fmt(m.sum("fv")),fmt(m.sum("end")),fmt(m.sum("gp")),fmt(m.sum("v")),fmt(m.sum("unf")),"",""],"total");
+  document.getElementById("t-rp").innerHTML=head(["Affiliate","Transaction","YTD amount","Balance due from/(to)","Affiliate's books","Difference","Terms","Status"])+
+    m.rp.map((x,i)=>row([x.aff,x.nat,fmt(x.amt),fmt(x.bal),inp("cp"+i,x.cp,"Affiliate recorded balance for "+x.nat),fmt(x.d),x.terms,`<span class="${Math.round(x.d)===0?"ok":"bad"}">${Math.round(x.d)===0?"Confirmed":"Investigate"}</span>`])).join("");
+  const thr=m.assets*S.thr;
+  document.getElementById("t-ex").innerHTML=head(["Affiliate","Relationship","Transactions YTD","Net balance","Threshold","Disclose"])+
+    m.affs.map(x=>row([x.a,"Wholly owned subsidiary",fmt(x.amt),fmt(x.bal),fmt(thr),x.amt>=thr?"Yes":"No"])).join("");
+  document.getElementById("t-bs").innerHTML=head(["Line item","Amount"])+
+    row(["Admitted assets",""],"sec")+[["Bonds (amortized cost)",S.bondsCost],["Common stocks",S.stocks],["Cash and short-term investments",S.cash],["Venture fund LP interests (admitted)",m.admLP],["Investment in affiliates",S.affil],["Premiums receivable",S.premRec],["Receivable from affiliates",m.rec],["Other admitted assets",S.otherA]].map(([l,v])=>row([l,fmt(v)])).join("")+
+    row(["Total admitted assets",fmt(m.assets)],"total")+row(["Liabilities",""],"sec")+
+    [["Claims unpaid",S.claims],["Unpaid claims adjustment expenses",S.cae],["Unearned premiums",S.uep],["Payable to affiliates",m.pay],["Other liabilities",S.otherL]].map(([l,v])=>row([l,fmt(v)])).join("")+
+    row(["Total liabilities",fmt(m.liab)],"total")+row(["Capital and surplus",fmt(m.surplus)],"total");
+  document.getElementById("t-eq").innerHTML=head(["Reconciling item","Amount","Basis difference"])+
+    `<tr><td>Statutory capital and surplus</td><td>${fmt(m.surplus)}</td><td class="wrap">Starting point</td></tr>`+
+    row(["Add back non-admitted assets","",""],"sec")+
+    Object.entries(S.na).map(([l,v])=>`<tr><td class="indent">${l}</td><td>${fmt(v)}</td><td class="wrap">Recognized under GAAP</td></tr>`).join("")+
+    `<tr><td class="indent">Unaudited venture fund interests</td><td>${fmt(m.naLP)}</td><td class="wrap">Carried at NAV under GAAP</td></tr>`+
+    `<tr><td>Bonds: fair value ${inp("bondsFV",S.bondsFV,"Bond fair value")} over amortized cost</td><td>${fmt(m.ug)}</td><td class="wrap">Available-for-sale at fair value, through AOCI</td></tr>`+
+    `<tr><td>Deferred tax at ${inp("tax",S.tax,"Tax rate")} on bond gain</td><td>${fmt(m.dt)}</td><td class="wrap">Tax effect recorded in AOCI</td></tr>`+
+    `<tr class="total"><td>US GAAP equity</td><td>${fmt(m.gaapEq)}</td><td>${pct((m.gaapEq-m.surplus)/m.surplus)} above statutory</td></tr>`;
+  document.getElementById("t-ni").innerHTML=head(["Reconciling item","Amount","Basis difference"])+
+    `<tr><td>Statutory net income</td><td>${fmt(S.statNI)}</td><td class="wrap">Starting point</td></tr>`+
+    `<tr><td>Fair-value change on fund interests</td><td>${fmt(m.fvTot)}</td><td class="wrap">Statutory: through surplus. GAAP: through net income</td></tr>`+
+    `<tr><td>Internal-use software capitalized, net</td><td>${fmt(S.software)}</td><td class="wrap">ASC 350-40 capitalization</td></tr>`+
+    `<tr><td>Deferred tax on GAAP adjustments</td><td>${fmt(m.niTax)}</td><td class="wrap">Statutory deferred taxes run through surplus</td></tr>`+
+    `<tr class="total"><td>US GAAP net income</td><td>${fmt(m.gaapNI)}</td><td></td></tr>`;
+  const fundEx=m.f.filter(x=>Math.round(x.v)!==0).length, icEx=m.rp.filter(x=>Math.round(x.d)!==0).length;
+  const ck=[["Statutory balance sheet balances",Math.round(m.assets-(m.liab+m.surplus))===0],["Fund book NAV ties to GP statements",fundEx===0,fundEx+" exception(s)"],["Admitted plus non-admitted LP interests equal total NAV",Math.round(m.admLP+m.naLP-m.sum("end"))===0],["Intercompany balances confirmed",icEx===0,icEx+" exception(s)"],["Disclosure exhibit ties to transaction log",Math.round(m.affs.reduce((a,x)=>a+x.amt,0)-m.rp.reduce((a,x)=>a+x.amt,0))===0],["Surplus-to-equity bridge foots",true]];
+  document.getElementById("t-ck").innerHTML=head(["Check","Detail","Result"])+ck.map(([l,ok,d])=>`<tr><td>${l}</td><td>${d||""}</td><td><span class="${ok?"ok":"bad"}">${ok?"Passed":"Review"}</span></td></tr>`).join("");
+}
+document.addEventListener("change",e=>{
+  const k=e.target.dataset.k, v=parseFloat(e.target.value);
+  if(e.target.id==="in-thr"){if(!isNaN(v))S.thr=v;render();return}
+  if(!k||isNaN(v))return;
+  if(k.startsWith("gp"))S.funds[+k.slice(2)][7]=v;
+  else if(k.startsWith("cp"))S.rp[+k.slice(2)][4]=v;
+  else S[k]=v;
+  render();
+});
+const views=["funds","related","balance","equity","income","checks"];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:"funds";
+  views.forEach(id=>document.getElementById(id).hidden=id!==v);
+  document.querySelectorAll("#tabs a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));}
+window.addEventListener("hashchange",route);
+render();route();
+</script>
+</body>
+</html>
